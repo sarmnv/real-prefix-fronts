@@ -322,172 +322,174 @@ except ImportError:  # pragma: no cover
     HAVE_NUMBA = False
 
 
-if HAVE_NUMBA:
-    @njit(cache=True)
-    def _wmin_depth_kernel(n, x, scale, D, a, wdense, min_a, maxd, G, cz,
-                           pin_leaf, pin_depth):
-        """Bottom-up depth-DP over intervals on [0, x].
+def _wmin_depth_kernel(n, x, scale, D, a, wdense, min_a, maxd, G, cz,
+                       pin_leaf, pin_depth):
+    """Bottom-up depth-DP over intervals on [0, x].
 
-        Interval id = u * n + v (u <= v <= x); state ([u,v], d) lives at
-        G[(u*n+v)*stride + d] with stride = maxd+1.  Leaf u at depth d is
-        free iff a[u] + d*scale <= D (one level = scale micro-units), unless
-        u == pin_leaf, which is free only at d == pin_depth (critical-pair
-        pin).  Internal state takes both children at depth d+1, so the split
-        choice cz is the only backpointer needed.  Returns min_d
-        G[([0,x], d)] or +inf; with a pin the caller uses only the d=0
-        entry (see fast_weighted_min_depth)."""
-        INF = 1e300
-        stride = maxd + 1
-        for u in range(x + 1):
-            base = (u * n + u) * stride
-            for d in range(maxd + 1):
-                if u == pin_leaf:
-                    G[base + d] = 0.0 if d == pin_depth else INF
-                else:
-                    G[base + d] = 0.0 if a[u] + d * scale <= D else INF
-        for length in range(2, x + 2):
-            for u in range(0, x - length + 2):
-                v = u + length - 1
-                iv = (u * n + v) * stride
-                # valid (loose) depth bound: prefix min to v is <= min over
-                # [u,v], so (D - min_a[v])/SCALE may overshoot but never
-                # undershoots
-                dmax = (D - min_a[v]) // scale
-                w = wdense[u, v]
-                for d in range(0, dmax + 1):
-                    if d + 1 > maxd:
-                        break
-                    best = INF
-                    bz = -1
-                    for z in range(u + 1, v + 1):
-                        l = G[(u * n + z - 1) * stride + d + 1]
-                        r = G[(z * n + v) * stride + d + 1]
-                        if l < INF and r < INF:
-                            c = l + r
-                            if c < best:
-                                best = c
-                                bz = z
-                    if bz >= 0:
-                        G[iv + d] = best + w
-                        cz[iv + d] = bz
-                    else:
-                        G[iv + d] = INF
-        out = (0 * n + x) * stride
-        best = INF
+    Interval id = u * n + v (u <= v <= x); state ([u,v], d) lives at
+    G[(u*n+v)*stride + d] with stride = maxd+1.  Leaf u at depth d is
+    free iff a[u] + d*scale <= D (one level = scale micro-units), unless
+    u == pin_leaf, which is free only at d == pin_depth (critical-pair
+    pin).  Internal state takes both children at depth d+1, so the split
+    choice cz is the only backpointer needed.  Returns min_d
+    G[([0,x], d)] or +inf; with a pin the caller uses only the d=0
+    entry (see fast_weighted_min_depth)."""
+    INF = 1e300
+    stride = maxd + 1
+    for u in range(x + 1):
+        base = (u * n + u) * stride
         for d in range(maxd + 1):
-            if G[out + d] < best:
-                best = G[out + d]
-        return best
-
-    @njit(cache=True)
-    def _wmin_kernel(n, x, scale, offs, levels, wdense, root_val, has_root,
-                     costs_out, cz, cli, cri):
-        """Bottom-up weighted-min DP over all intervals, two-candidate
-        F+H transitions with running minima over a sorted merge.
-
-        Interval id = u * n + v (u <= v).  levels/costs_out/cz/cli/cri
-        share the offs layout.  Levels are integer scale-units; adding one
-        root level means +scale.  Returns the root cost or +inf."""
-        INF = 1e300
-        for length in range(2, n + 1):
-            for u in range(0, n - length + 1):
-                v = u + length - 1
-                iv = u * n + v
-                b0 = offs[iv]
-                m = offs[iv + 1] - b0
-                for k in range(m):
-                    costs_out[b0 + k] = INF
-                w = wdense[u, v]
+            if u == pin_leaf:
+                G[base + d] = 0.0 if d == pin_depth else INF
+            else:
+                G[base + d] = 0.0 if a[u] + d * scale <= D else INF
+    for length in range(2, x + 2):
+        for u in range(0, x - length + 2):
+            v = u + length - 1
+            iv = (u * n + v) * stride
+            # valid (loose) depth bound: prefix min to v is <= min over
+            # [u,v], so (D - min_a[v])/SCALE may overshoot but never
+            # undershoots
+            dmax = (D - min_a[v]) // scale
+            w = wdense[u, v]
+            for d in range(0, dmax + 1):
+                if d + 1 > maxd:
+                    break
+                best = INF
+                bz = -1
                 for z in range(u + 1, v + 1):
-                    il = u * n + (z - 1)
-                    ir = z * n + v
-                    bl = offs[il]
-                    ml = offs[il + 1] - bl
-                    br = offs[ir]
-                    mr = offs[ir + 1] - br
-                    i = 0
-                    j = 0
-                    minL = INF
-                    minL_lvl = 0
-                    minR = INF
-                    minR_lvl = 0
-                    while i < ml or j < mr:
-                        if i < ml and (j >= mr or
-                                       levels[bl + i] <= levels[br + j]):
-                            s = levels[bl + i]
-                            c_l = costs_out[bl + i]
-                            i += 1
-                            if j < mr and levels[br + j] == s:
-                                c_r = costs_out[br + j]
-                                j += 1
-                            else:
-                                c_r = INF
-                        else:
-                            s = levels[br + j]
-                            c_l = INF
+                    l = G[(u * n + z - 1) * stride + d + 1]
+                    r = G[(z * n + v) * stride + d + 1]
+                    if l < INF and r < INF:
+                        c = l + r
+                        if c < best:
+                            best = c
+                            bz = z
+                if bz >= 0:
+                    G[iv + d] = best + w
+                    cz[iv + d] = bz
+                else:
+                    G[iv + d] = INF
+    out = (0 * n + x) * stride
+    best = INF
+    for d in range(maxd + 1):
+        if G[out + d] < best:
+            best = G[out + d]
+    return best
+
+def _wmin_kernel(n, x, scale, offs, levels, wdense, root_val, has_root,
+                 costs_out, cz, cli, cri):
+    """Bottom-up weighted-min DP over all intervals, two-candidate
+    F+H transitions with running minima over a sorted merge.
+
+    Interval id = u * n + v (u <= v).  levels/costs_out/cz/cli/cri
+    share the offs layout.  Levels are integer scale-units; adding one
+    root level means +scale.  Returns the root cost or +inf."""
+    INF = 1e300
+    for length in range(2, n + 1):
+        for u in range(0, n - length + 1):
+            v = u + length - 1
+            iv = u * n + v
+            b0 = offs[iv]
+            m = offs[iv + 1] - b0
+            for k in range(m):
+                costs_out[b0 + k] = INF
+            w = wdense[u, v]
+            for z in range(u + 1, v + 1):
+                il = u * n + (z - 1)
+                ir = z * n + v
+                bl = offs[il]
+                ml = offs[il + 1] - bl
+                br = offs[ir]
+                mr = offs[ir + 1] - br
+                i = 0
+                j = 0
+                minL = INF
+                minL_lvl = 0
+                minR = INF
+                minR_lvl = 0
+                while i < ml or j < mr:
+                    if i < ml and (j >= mr or
+                                   levels[bl + i] <= levels[br + j]):
+                        s = levels[bl + i]
+                        c_l = costs_out[bl + i]
+                        i += 1
+                        if j < mr and levels[br + j] == s:
                             c_r = costs_out[br + j]
                             j += 1
-                        if c_l < minL:
-                            minL = c_l
-                            minL_lvl = s
-                        if c_r < minR:
-                            minR = c_r
-                            minR_lvl = s
-                        lv = s + scale
-                        lo = 0
-                        hi = m
-                        while lo < hi:
-                            mid = (lo + hi) // 2
-                            if levels[b0 + mid] < lv:
-                                lo = mid + 1
-                            else:
-                                hi = mid
-                        if lo >= m or levels[b0 + lo] != lv:
-                            continue
-                        val = INF
-                        ch_z = -1
-                        ch_l = -1
-                        ch_r = -1
-                        if c_l < INF and minR < INF:
-                            val = c_l + minR
+                        else:
+                            c_r = INF
+                    else:
+                        s = levels[br + j]
+                        c_l = INF
+                        c_r = costs_out[br + j]
+                        j += 1
+                    if c_l < minL:
+                        minL = c_l
+                        minL_lvl = s
+                    if c_r < minR:
+                        minR = c_r
+                        minR_lvl = s
+                    lv = s + scale
+                    lo = 0
+                    hi = m
+                    while lo < hi:
+                        mid = (lo + hi) // 2
+                        if levels[b0 + mid] < lv:
+                            lo = mid + 1
+                        else:
+                            hi = mid
+                    if lo >= m or levels[b0 + lo] != lv:
+                        continue
+                    val = INF
+                    ch_z = -1
+                    ch_l = -1
+                    ch_r = -1
+                    if c_l < INF and minR < INF:
+                        val = c_l + minR
+                        ch_z = z
+                        ch_l = s
+                        ch_r = minR_lvl
+                    if c_r < INF and minL < INF:
+                        v2 = minL + c_r
+                        if v2 < val:
+                            val = v2
                             ch_z = z
-                            ch_l = s
-                            ch_r = minR_lvl
-                        if c_r < INF and minL < INF:
-                            v2 = minL + c_r
-                            if v2 < val:
-                                val = v2
-                                ch_z = z
-                                ch_l = minL_lvl
-                                ch_r = s
-                        if val >= INF:
-                            continue
-                        tot = val + w
-                        if tot < costs_out[b0 + lo]:
-                            costs_out[b0 + lo] = tot
-                            cz[b0 + lo] = ch_z
-                            cli[b0 + lo] = ch_l
-                            cri[b0 + lo] = ch_r
-        iv = x
-        b0 = offs[iv]
-        m = offs[iv + 1] - b0
-        if has_root:
-            lo = 0
-            hi = m
-            while lo < hi:
-                mid = (lo + hi) // 2
-                if levels[b0 + mid] < root_val:
-                    lo = mid + 1
-                else:
-                    hi = mid
-            if lo >= m or levels[b0 + lo] != root_val:
-                return INF
-            return costs_out[b0 + lo]
-        best = INF
-        for k in range(m):
-            if costs_out[b0 + k] < best:
-                best = costs_out[b0 + k]
-        return best
+                            ch_l = minL_lvl
+                            ch_r = s
+                    if val >= INF:
+                        continue
+                    tot = val + w
+                    if tot < costs_out[b0 + lo]:
+                        costs_out[b0 + lo] = tot
+                        cz[b0 + lo] = ch_z
+                        cli[b0 + lo] = ch_l
+                        cri[b0 + lo] = ch_r
+    iv = x
+    b0 = offs[iv]
+    m = offs[iv + 1] - b0
+    if has_root:
+        lo = 0
+        hi = m
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if levels[b0 + mid] < root_val:
+                lo = mid + 1
+            else:
+                hi = mid
+        if lo >= m or levels[b0 + lo] != root_val:
+            return INF
+        return costs_out[b0 + lo]
+    best = INF
+    for k in range(m):
+        if costs_out[b0 + k] < best:
+            best = costs_out[b0 + k]
+    return best
+
+if HAVE_NUMBA:
+    _wmin_depth_kernel = njit(cache=True)(_wmin_depth_kernel)
+    _wmin_kernel = njit(cache=True)(_wmin_kernel)
+
 
 def exact_weighted_min(arrivals, D, x, weights, critical=False):
     """Fraction-level minimum charged cost of a tree on [0, x].
