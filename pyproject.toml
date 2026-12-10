@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "real-prefix-fronts"
+version = "0.1.0"
+description = "Exact and budget size-delay fronts of parallel prefix circuits with real arrival times"
+requires-python = ">=3.11"
+dependencies = ["highspy>=1.5", "numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+plot = ["matplotlib>=3.7"]
+speed = ["numba>=0.59"]
+
+[project.scripts]
+prefix-fronts = "prefix_fronts.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: db-wide / expensive regression tests, skipped unless --runslow",
+]

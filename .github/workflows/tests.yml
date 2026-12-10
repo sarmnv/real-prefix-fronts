@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install -e '.[test,plot]' build
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Check CLI
+        run: |
+          prefix-fronts classify --arrivals '0,0,1/2,2' --output zones.json
+          prefix-fronts exact --arrivals '0,0,1/2,2' --output exact.json --witnesses --timeout-s 60
+          prefix-fronts plot exact.json --output exact.png
+      - name: Build distributions
+        run: python -m build
+
+  accelerated-search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install accelerated search
+        run: python -m pip install -e '.[test,speed]'
+      - name: Compare Python and numba search
+        run: python -m pytest -q tests/test_numba_dfs.py
