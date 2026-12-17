@@ -9,6 +9,11 @@ The model assigns unit delay to every prefix cell. Arrival times are parsed as
 exact rational numbers, so values such as `1/2` do not pass through binary
 floating-point approximations.
 
+![Zonal decomposition of exact-delay and budget fronts](experiments/paper/results/article_figures/equality_zone_real.png)
+
+*The delay spectrum is decomposed into a deficiency band, an equality zone, and
+a strict tail.*
+
 ## Paper
 
 [Zonal Decomposition and Polynomial-Time Algorithms for Size–Delay Fronts of
