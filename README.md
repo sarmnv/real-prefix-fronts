@@ -9,6 +9,13 @@ The model assigns unit delay to every prefix cell. Arrival times are parsed as
 exact rational numbers, so values such as `1/2` do not pass through binary
 floating-point approximations.
 
+## Paper
+
+[Zonal Decomposition and Polynomial-Time Algorithms for Size–Delay Fronts of
+Prefix Networks with Real Arrival Times](https://arxiv.org/abs/2612.23095) is
+available on arXiv ([PDF](https://arxiv.org/pdf/2612.23095)). The paper has
+been submitted to *IEEE Transactions on Computers (TC)*.
+
 ## Installation
 
 Python 3.11 or newer is required.
