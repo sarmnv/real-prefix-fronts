@@ -79,7 +79,7 @@ class LinSolver:
     """Integer DP solver for P1(N, D) and P2(N, D, Q).
 
     The m>0 AP1 branch (nontrivial constructor profile p) is verified
-    directly, not only via the P2 pipeline: experiments/eval/
+    directly, not only via the P2 pipeline: experiments/paper/structural/
     ap1_witness.py checks AP1(14,4,[8,6,4]) and AP1(8,3,[6,4,3]) with
     an independent replay (min-depth fanin closure over the emitted
     cells + the fully-connected constructor G + inputs at depths

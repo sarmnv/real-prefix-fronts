@@ -50,7 +50,7 @@ def _zone_record(zone) -> dict:
 def _add_build_arguments(subparser, kind: str) -> None:
     subparser.add_argument(
         "--arrivals", required=True,
-        help="comma-separated arrival times, for example 0,0,1/2,2")
+        help="comma-separated arrival times, for example 0, 0, 1/2, 2")
     subparser.add_argument("--output", required=True, help="output JSON file")
     subparser.add_argument(
         "--timeout-s", type=float, default=None,

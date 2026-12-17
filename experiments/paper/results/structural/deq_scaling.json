@@ -1,0 +1,578 @@
+[
+ {
+  "kind": "integer",
+  "profile": "uniform",
+  "n": 8,
+  "wall_s": 0.0009,
+  "D_eq": "4",
+  "C_max": 10
+ },
+ {
+  "kind": "integer",
+  "profile": "head",
+  "n": 8,
+  "wall_s": 0.001,
+  "D_eq": "6",
+  "C_max": 12
+ },
+ {
+  "kind": "integer",
+  "profile": "bell",
+  "n": 8,
+  "wall_s": 0.0006,
+  "D_eq": "6",
+  "C_max": 9
+ },
+ {
+  "kind": "integer",
+  "profile": "late",
+  "n": 8,
+  "wall_s": 0.0004,
+  "D_eq": "5",
+  "C_max": 9
+ },
+ {
+  "kind": "integer",
+  "profile": "rand",
+  "n": 8,
+  "wall_s": 0.0011,
+  "D_eq": "5",
+  "C_max": 12
+ },
+ {
+  "kind": "integer",
+  "profile": "uniform",
+  "n": 16,
+  "wall_s": 0.0061,
+  "D_eq": "5",
+  "C_max": 25
+ },
+ {
+  "kind": "integer",
+  "profile": "head",
+  "n": 16,
+  "wall_s": 0.0052,
+  "D_eq": "6",
+  "C_max": 28
+ },
+ {
+  "kind": "integer",
+  "profile": "bell",
+  "n": 16,
+  "wall_s": 0.0038,
+  "D_eq": "9",
+  "C_max": 22
+ },
+ {
+  "kind": "integer",
+  "profile": "late",
+  "n": 16,
+  "wall_s": 0.0041,
+  "D_eq": "6",
+  "C_max": 24
+ },
+ {
+  "kind": "integer",
+  "profile": "rand",
+  "n": 16,
+  "wall_s": 0.0063,
+  "D_eq": "8",
+  "C_max": 25
+ },
+ {
+  "kind": "integer",
+  "profile": "uniform",
+  "n": 32,
+  "wall_s": 0.0372,
+  "D_eq": "6",
+  "C_max": 56
+ },
+ {
+  "kind": "integer",
+  "profile": "head",
+  "n": 32,
+  "wall_s": 0.0398,
+  "D_eq": "7",
+  "C_max": 59
+ },
+ {
+  "kind": "integer",
+  "profile": "bell",
+  "n": 32,
+  "wall_s": 0.033,
+  "D_eq": "10",
+  "C_max": 53
+ },
+ {
+  "kind": "integer",
+  "profile": "late",
+  "n": 32,
+  "wall_s": 0.0357,
+  "D_eq": "7",
+  "C_max": 55
+ },
+ {
+  "kind": "integer",
+  "profile": "rand",
+  "n": 32,
+  "wall_s": 0.0547,
+  "D_eq": "9",
+  "C_max": 56
+ },
+ {
+  "kind": "integer",
+  "profile": "uniform",
+  "n": 64,
+  "wall_s": 0.2584,
+  "D_eq": "8",
+  "C_max": 118
+ },
+ {
+  "kind": "integer",
+  "profile": "head",
+  "n": 64,
+  "wall_s": 0.189,
+  "D_eq": "8",
+  "C_max": 122
+ },
+ {
+  "kind": "integer",
+  "profile": "bell",
+  "n": 64,
+  "wall_s": 0.2426,
+  "D_eq": "12",
+  "C_max": 115
+ },
+ {
+  "kind": "integer",
+  "profile": "late",
+  "n": 64,
+  "wall_s": 0.245,
+  "D_eq": "9",
+  "C_max": 117
+ },
+ {
+  "kind": "integer",
+  "profile": "rand",
+  "n": 64,
+  "wall_s": 0.2786,
+  "D_eq": "10",
+  "C_max": 117
+ },
+ {
+  "kind": "integer",
+  "profile": "uniform",
+  "n": 128,
+  "wall_s": 1.5036,
+  "D_eq": "9",
+  "C_max": 245
+ },
+ {
+  "kind": "integer",
+  "profile": "head",
+  "n": 128,
+  "wall_s": 1.2916,
+  "D_eq": "9",
+  "C_max": 249
+ },
+ {
+  "kind": "integer",
+  "profile": "bell",
+  "n": 128,
+  "wall_s": 1.5889,
+  "D_eq": "13",
+  "C_max": 242
+ },
+ {
+  "kind": "integer",
+  "profile": "late",
+  "n": 128,
+  "wall_s": 1.5783,
+  "D_eq": "10",
+  "C_max": 244
+ },
+ {
+  "kind": "integer",
+  "profile": "rand",
+  "n": 128,
+  "wall_s": 1.8079,
+  "D_eq": "11",
+  "C_max": 245
+ },
+ {
+  "kind": "integer",
+  "profile": "uniform",
+  "n": 256,
+  "wall_s": 10.15,
+  "D_eq": "11",
+  "C_max": 499
+ },
+ {
+  "kind": "integer",
+  "profile": "head",
+  "n": 256,
+  "wall_s": 9.348,
+  "D_eq": "11",
+  "C_max": 503
+ },
+ {
+  "kind": "integer",
+  "profile": "bell",
+  "n": 256,
+  "wall_s": 10.0374,
+  "D_eq": "15",
+  "C_max": 496
+ },
+ {
+  "kind": "integer",
+  "profile": "late",
+  "n": 256,
+  "wall_s": 8.851,
+  "D_eq": "12",
+  "C_max": 498
+ },
+ {
+  "kind": "integer",
+  "profile": "rand",
+  "n": 256,
+  "wall_s": 10.9327,
+  "D_eq": "13",
+  "C_max": 499
+ },
+ {
+  "kind": "rational",
+  "profile": "uniform_h",
+  "n": 8,
+  "wall_s": 0.0169,
+  "D_eq": "9/2",
+  "C_max": 10
+ },
+ {
+  "kind": "rational",
+  "profile": "single_h",
+  "n": 8,
+  "wall_s": 0.0005,
+  "D_eq": "4",
+  "C_max": 10
+ },
+ {
+  "kind": "rational",
+  "profile": "single_t",
+  "n": 8,
+  "wall_s": 0.0004,
+  "D_eq": "4",
+  "C_max": 10
+ },
+ {
+  "kind": "rational",
+  "profile": "bell_h",
+  "n": 8,
+  "wall_s": 0.0006,
+  "D_eq": "13/2",
+  "C_max": 9
+ },
+ {
+  "kind": "rational",
+  "profile": "rand_h",
+  "n": 8,
+  "wall_s": 0.0011,
+  "D_eq": "11/2",
+  "C_max": 12
+ },
+ {
+  "kind": "rational",
+  "profile": "first_h",
+  "n": 8,
+  "wall_s": 0.0006,
+  "D_eq": "9/2",
+  "C_max": 10
+ },
+ {
+  "kind": "rational",
+  "profile": "early_h",
+  "n": 8,
+  "wall_s": 0.0006,
+  "D_eq": "9/2",
+  "C_max": 10
+ },
+ {
+  "kind": "rational",
+  "profile": "uniform_h",
+  "n": 16,
+  "wall_s": 0.006,
+  "D_eq": "11/2",
+  "C_max": 25
+ },
+ {
+  "kind": "rational",
+  "profile": "single_h",
+  "n": 16,
+  "wall_s": 0.0057,
+  "D_eq": "5",
+  "C_max": 25
+ },
+ {
+  "kind": "rational",
+  "profile": "single_t",
+  "n": 16,
+  "wall_s": 0.0056,
+  "D_eq": "5",
+  "C_max": 25
+ },
+ {
+  "kind": "rational",
+  "profile": "bell_h",
+  "n": 16,
+  "wall_s": 0.0032,
+  "D_eq": "19/2",
+  "C_max": 22
+ },
+ {
+  "kind": "rational",
+  "profile": "rand_h",
+  "n": 16,
+  "wall_s": 0.0063,
+  "D_eq": "17/2",
+  "C_max": 25
+ },
+ {
+  "kind": "rational",
+  "profile": "first_h",
+  "n": 16,
+  "wall_s": 0.0062,
+  "D_eq": "11/2",
+  "C_max": 25
+ },
+ {
+  "kind": "rational",
+  "profile": "early_h",
+  "n": 16,
+  "wall_s": 0.0061,
+  "D_eq": "11/2",
+  "C_max": 25
+ },
+ {
+  "kind": "rational",
+  "profile": "uniform_h",
+  "n": 32,
+  "wall_s": 0.0375,
+  "D_eq": "13/2",
+  "C_max": 56
+ },
+ {
+  "kind": "rational",
+  "profile": "single_h",
+  "n": 32,
+  "wall_s": 0.0364,
+  "D_eq": "6",
+  "C_max": 56
+ },
+ {
+  "kind": "rational",
+  "profile": "single_t",
+  "n": 32,
+  "wall_s": 0.0367,
+  "D_eq": "6",
+  "C_max": 56
+ },
+ {
+  "kind": "rational",
+  "profile": "bell_h",
+  "n": 32,
+  "wall_s": 0.0334,
+  "D_eq": "21/2",
+  "C_max": 53
+ },
+ {
+  "kind": "rational",
+  "profile": "rand_h",
+  "n": 32,
+  "wall_s": 0.0554,
+  "D_eq": "19/2",
+  "C_max": 56
+ },
+ {
+  "kind": "rational",
+  "profile": "first_h",
+  "n": 32,
+  "wall_s": 0.0375,
+  "D_eq": "13/2",
+  "C_max": 56
+ },
+ {
+  "kind": "rational",
+  "profile": "early_h",
+  "n": 32,
+  "wall_s": 0.0377,
+  "D_eq": "13/2",
+  "C_max": 56
+ },
+ {
+  "kind": "rational",
+  "profile": "uniform_h",
+  "n": 64,
+  "wall_s": 0.2604,
+  "D_eq": "17/2",
+  "C_max": 118
+ },
+ {
+  "kind": "rational",
+  "profile": "single_h",
+  "n": 64,
+  "wall_s": 0.2554,
+  "D_eq": "8",
+  "C_max": 118
+ },
+ {
+  "kind": "rational",
+  "profile": "single_t",
+  "n": 64,
+  "wall_s": 0.252,
+  "D_eq": "8",
+  "C_max": 118
+ },
+ {
+  "kind": "rational",
+  "profile": "bell_h",
+  "n": 64,
+  "wall_s": 0.2807,
+  "D_eq": "25/2",
+  "C_max": 115
+ },
+ {
+  "kind": "rational",
+  "profile": "rand_h",
+  "n": 64,
+  "wall_s": 0.2847,
+  "D_eq": "21/2",
+  "C_max": 117
+ },
+ {
+  "kind": "rational",
+  "profile": "first_h",
+  "n": 64,
+  "wall_s": 0.286,
+  "D_eq": "17/2",
+  "C_max": 118
+ },
+ {
+  "kind": "rational",
+  "profile": "early_h",
+  "n": 64,
+  "wall_s": 0.2739,
+  "D_eq": "17/2",
+  "C_max": 118
+ },
+ {
+  "kind": "rational",
+  "profile": "uniform_h",
+  "n": 128,
+  "wall_s": 1.6517,
+  "D_eq": "19/2",
+  "C_max": 245
+ },
+ {
+  "kind": "rational",
+  "profile": "single_h",
+  "n": 128,
+  "wall_s": 1.5599,
+  "D_eq": "9",
+  "C_max": 245
+ },
+ {
+  "kind": "rational",
+  "profile": "single_t",
+  "n": 128,
+  "wall_s": 1.6032,
+  "D_eq": "9",
+  "C_max": 245
+ },
+ {
+  "kind": "rational",
+  "profile": "bell_h",
+  "n": 128,
+  "wall_s": 1.5044,
+  "D_eq": "27/2",
+  "C_max": 242
+ },
+ {
+  "kind": "rational",
+  "profile": "rand_h",
+  "n": 128,
+  "wall_s": 1.815,
+  "D_eq": "23/2",
+  "C_max": 245
+ },
+ {
+  "kind": "rational",
+  "profile": "first_h",
+  "n": 128,
+  "wall_s": 1.5177,
+  "D_eq": "19/2",
+  "C_max": 245
+ },
+ {
+  "kind": "rational",
+  "profile": "early_h",
+  "n": 128,
+  "wall_s": 1.5383,
+  "D_eq": "19/2",
+  "C_max": 245
+ },
+ {
+  "kind": "rational",
+  "profile": "uniform_h",
+  "n": 256,
+  "wall_s": 10.0413,
+  "D_eq": "23/2",
+  "C_max": 499
+ },
+ {
+  "kind": "rational",
+  "profile": "single_h",
+  "n": 256,
+  "wall_s": 10.3678,
+  "D_eq": "11",
+  "C_max": 499
+ },
+ {
+  "kind": "rational",
+  "profile": "single_t",
+  "n": 256,
+  "wall_s": 10.6691,
+  "D_eq": "11",
+  "C_max": 499
+ },
+ {
+  "kind": "rational",
+  "profile": "bell_h",
+  "n": 256,
+  "wall_s": 10.4549,
+  "D_eq": "31/2",
+  "C_max": 496
+ },
+ {
+  "kind": "rational",
+  "profile": "rand_h",
+  "n": 256,
+  "wall_s": 11.8267,
+  "D_eq": "27/2",
+  "C_max": 499
+ },
+ {
+  "kind": "rational",
+  "profile": "first_h",
+  "n": 256,
+  "wall_s": 10.7437,
+  "D_eq": "23/2",
+  "C_max": 499
+ },
+ {
+  "kind": "rational",
+  "profile": "early_h",
+  "n": 256,
+  "wall_s": 10.765,
+  "D_eq": "23/2",
+  "C_max": 499
+ }
+]

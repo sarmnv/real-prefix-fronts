@@ -1,0 +1,80 @@
+{"profile": "m05", "n": 32, "kind": "exact", "points": 30, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.4, "sources": ["equality_lattice", "tail_dp"]}
+{"profile": "m05", "n": 32, "kind": "budget", "points": 15, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "d05", "n": 32, "kind": "exact", "points": 30, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 8.5, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "d05", "n": 32, "kind": "budget", "points": 30, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 8.4, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "block", "n": 32, "kind": "exact", "points": 28, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.5, "sources": ["equality_lattice", "lin_dp_trusted", "tail_dp"]}
+{"profile": "block", "n": 32, "kind": "budget", "points": 20, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.0, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "spike_first", "n": 32, "kind": "exact", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "spike_first", "n": 32, "kind": "budget", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "m05", "n": 64, "kind": "exact", "points": 62, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 4.2, "sources": ["equality_lattice", "tail_dp"]}
+{"profile": "m05", "n": 64, "kind": "budget", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.4, "sources": ["equality_lattice"]}
+{"profile": "d05", "n": 64, "kind": "exact", "points": 62, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 186.1, "sources": ["equality_lattice", "lin_capped", "lin_dp_trusted"]}
+{"profile": "m05", "n": 64, "kind": "exact", "points": 62, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "tail_dp"]}
+{"profile": "m05", "n": 64, "kind": "budget", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "d05", "n": 64, "kind": "exact", "points": 62, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 135.6, "sources": ["equality_lattice", "lin_capped", "lin_dp_trusted"]}
+{"profile": "d05", "n": 64, "kind": "budget", "error": "MemoryError: "}
+{"profile": "block", "n": 64, "kind": "exact", "error": "MemoryError: "}
+{"profile": "block", "n": 64, "kind": "budget", "error": "MemoryError: "}
+{"profile": "spike_first", "n": 64, "kind": "exact", "error": "MemoryError: "}
+{"profile": "spike_first", "n": 64, "kind": "budget", "error": "MemoryError: "}
+{"profile": "rand_q", "n": 64, "kind": "exact", "error": "MemoryError: "}
+{"profile": "rand_q", "n": 64, "kind": "budget", "error": "MemoryError: "}
+{"profile": "latebit", "n": 64, "kind": "exact", "error": "MemoryError: "}
+{"profile": "latebit", "n": 64, "kind": "budget", "error": "MemoryError: "}
+{"profile": "m05", "n": 64, "kind": "exact", "points": 62, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "tail_dp"]}
+{"profile": "m05", "n": 64, "kind": "budget", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "d05", "n": 64, "kind": "exact", "points": 62, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 0.0, "sources": ["equality_lattice", "lin_capped", "lin_dp_trusted"]}
+{"profile": "d05", "n": 64, "kind": "budget", "points": 62, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 41.3, "sources": ["equality_lattice", "lin_capped", "lin_dp_trusted"]}
+{"profile": "block", "n": 64, "kind": "exact", "points": 59, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 0.0, "sources": ["equality_lattice", "lin_capped", "tail_dp"]}
+{"profile": "block", "n": 64, "kind": "budget", "points": 43, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 52.3, "sources": ["equality_lattice", "lin_capped"]}
+{"profile": "spike_first", "n": 64, "kind": "exact", "points": 63, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.6, "sources": ["equality_lattice"]}
+{"profile": "spike_first", "n": 64, "kind": "budget", "points": 63, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.3, "sources": ["equality_lattice"]}
+{"profile": "latebit", "n": 64, "kind": "exact", "points": 63, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 5.3, "sources": ["equality_lattice", "tail_dp"]}
+{"profile": "latebit", "n": 64, "kind": "budget", "points": 1, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.3, "sources": ["equality_lattice"]}
+{"profile": "latebit", "n": 32, "kind": "exact", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.3, "sources": ["equality_lattice", "tail_dp"]}
+{"profile": "latebit", "n": 32, "kind": "budget", "points": 1, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "uniform", "n": 32, "kind": "exact", "points": 27, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.2, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "uniform", "n": 32, "kind": "budget", "points": 27, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "uniform", "n": 64, "kind": "exact", "points": 58, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.6, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "uniform", "n": 64, "kind": "budget", "points": 58, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.2, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "rand_q", "n": 32, "kind": "budget", "points": 26, "open": 5, "refined_closed": 0, "complete": false, "wall_s": 2.1, "sources": ["equality_lattice", "lin_real_estimate"], "engineer": true}
+{"profile": "rand_q", "n": 32, "kind": "budget", "points": 26, "open": 5, "refined_closed": 0, "complete": false, "wall_s": 2.2, "sources": ["equality_lattice", "lin_real_estimate"], "engineer": true}
+{"profile": "rand_q", "n": 32, "kind": "budget", "points": 26, "open": 5, "refined_closed": 0, "complete": false, "wall_s": 2.6, "sources": ["equality_lattice", "lin_real_estimate"], "engineer": true}
+{"profile": "rand_q", "n": 32, "kind": "budget", "points": 26, "open": 5, "refined_closed": 0, "complete": false, "wall_s": 2.2, "sources": ["equality_lattice", "lin_real_estimate"], "engineer": true}
+{"profile": "uniform", "n": 32, "kind": "budget", "points": 27, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.2, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "m05", "n": 32, "kind": "budget", "points": 15, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "d05", "n": 32, "kind": "budget", "points": 30, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 6.8, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "block", "n": 32, "kind": "budget", "points": 20, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.9, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "spike_first", "n": 32, "kind": "budget", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "latebit", "n": 32, "kind": "budget", "points": 1, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "uniform", "n": 64, "kind": "budget", "points": 58, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.7, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "m05", "n": 64, "kind": "budget", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.5, "sources": ["equality_lattice"]}
+{"profile": "uniform", "n": 32, "kind": "exact", "points": 27, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.2, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "m05", "n": 32, "kind": "exact", "points": 30, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.4, "sources": ["equality_lattice", "integer_tail_Rxc"]}
+{"profile": "d05", "n": 32, "kind": "exact", "points": 30, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 7.1, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "block", "n": 32, "kind": "exact", "points": 28, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.3, "sources": ["equality_lattice", "integer_tail_Rxc", "lin_dp_trusted"]}
+{"profile": "spike_first", "n": 32, "kind": "exact", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice"]}
+{"profile": "latebit", "n": 32, "kind": "exact", "points": 31, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.4, "sources": ["equality_lattice", "integer_tail_Rxc"]}
+{"profile": "uniform", "n": 64, "kind": "exact", "points": 58, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 1.8, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "m05", "n": 64, "kind": "exact", "points": 62, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 5.1, "sources": ["equality_lattice", "integer_tail_Rxc"]}
+{"profile": "d05", "n": 64, "kind": "exact", "points": 62, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 49.4, "sources": ["equality_lattice", "lin_capped", "lin_dp_trusted"]}
+{"profile": "block", "n": 64, "kind": "exact", "points": 59, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 79.6, "sources": ["equality_lattice", "integer_tail_Rxc", "lin_capped"]}
+{"profile": "spike_first", "n": 64, "kind": "exact", "points": 63, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.8, "sources": ["equality_lattice"]}
+{"profile": "latebit", "n": 64, "kind": "exact", "points": 63, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 7.7, "sources": ["equality_lattice", "integer_tail_Rxc"]}
+{"profile": "d05", "n": 64, "kind": "budget", "points": 62, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 46.8, "sources": ["equality_lattice", "lin_capped", "lin_dp_trusted"]}
+{"profile": "block", "n": 64, "kind": "budget", "points": 43, "open": 1, "refined_closed": 0, "complete": false, "wall_s": 73.7, "sources": ["equality_lattice", "lin_capped"]}
+{"profile": "uniform", "n": 16, "kind": "exact", "points": 12, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "uniform", "n": 16, "kind": "budget", "points": 12, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "m05", "n": 16, "kind": "exact", "points": 14, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "integer_tail_Rxc"]}
+{"profile": "m05", "n": 16, "kind": "budget", "points": 7, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "d05", "n": 16, "kind": "exact", "points": 14, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "d05", "n": 16, "kind": "budget", "points": 14, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.1, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "block", "n": 16, "kind": "exact", "points": 13, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "integer_tail_Rxc", "lin_dp_trusted"]}
+{"profile": "block", "n": 16, "kind": "budget", "points": 9, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "lin_dp_trusted"]}
+{"profile": "spike_first", "n": 16, "kind": "exact", "points": 15, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "spike_first", "n": 16, "kind": "budget", "points": 15, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "rand_q", "n": 16, "kind": "exact", "points": 47, "open": 0, "refined_closed": 2, "complete": true, "wall_s": 200.1, "sources": ["equality_lattice", "fallback", "lp_certified", "real_tail_canonical", "tree_r0_witness"]}
+{"profile": "rand_q", "n": 16, "kind": "budget", "points": 13, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.2, "sources": ["equality_lattice", "lin_real_via_int_trusted"]}
+{"profile": "latebit", "n": 16, "kind": "exact", "points": 15, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice", "integer_tail_Rxc"]}
+{"profile": "latebit", "n": 16, "kind": "budget", "points": 1, "open": 0, "refined_closed": 0, "complete": true, "wall_s": 0.0, "sources": ["equality_lattice"]}
+{"profile": "rand_q", "n": 64, "kind": "budget", "points": 93, "open": 47, "refined_closed": 0, "complete": false, "wall_s": 1085.8, "sources": ["equality_lattice", "lin_capped"], "engineer": true}

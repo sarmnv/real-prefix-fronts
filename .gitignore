@@ -13,3 +13,4 @@ dist/
 experiments/**/out/
 experiments/**/artifacts/
 *.log
+!experiments/paper/results/**/*.log

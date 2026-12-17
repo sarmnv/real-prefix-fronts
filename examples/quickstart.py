@@ -1,7 +1,7 @@
 """Build and inspect an exact-delay front for a custom profile."""
 from prefix_fronts import build_exact_front, parse_profile
 
-profile = parse_profile("0,0,1/2,2")
+profile = parse_profile("0, 0, 1/2, 2")
 front = build_exact_front(profile, with_witnesses=True, timeout_s=60)
 
 print(f"complete: {front.complete}")

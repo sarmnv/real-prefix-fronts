@@ -1,0 +1,12 @@
+[uniform/n32/exact] pts=27 open=0 complete=True 0s
+[m05/n32/exact] pts=30 open=0 complete=True 0s
+[d05/n32/exact] pts=30 open=0 complete=True 7s
+[block/n32/exact] pts=28 open=0 complete=True 1s
+[spike_first/n32/exact] pts=31 open=0 complete=True 0s
+[latebit/n32/exact] pts=31 open=0 complete=True 0s
+[uniform/n64/exact] pts=58 open=0 complete=True 2s
+[m05/n64/exact] pts=62 open=0 complete=True 5s
+[d05/n64/exact] pts=62 open=1 complete=False 49s
+[block/n64/exact] pts=59 open=1 complete=False 80s
+[spike_first/n64/exact] pts=63 open=0 complete=True 1s
+[latebit/n64/exact] pts=63 open=0 complete=True 8s

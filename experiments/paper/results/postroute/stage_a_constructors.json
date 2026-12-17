@@ -1,0 +1,42 @@
+{
+ "n16": {
+  "ripple": {
+   "valid": true,
+   "cells": 15,
+   "unit_delay": "15"
+  },
+  "brent_kung": {
+   "valid": true,
+   "cells": 26,
+   "unit_delay": "6"
+  },
+  "sklansky": {
+   "valid": true,
+   "cells": 32,
+   "unit_delay": "4"
+  },
+  "kogge_stone": {
+   "valid": true,
+   "cells": 49,
+   "unit_delay": "4"
+  },
+  "_expected_classic": {
+   "ripple": {
+    "cells": 15,
+    "unit_delay": 15
+   },
+   "brent_kung": {
+    "cells": 26,
+    "unit_delay": 6
+   },
+   "sklansky": {
+    "cells": 32,
+    "unit_delay": 4
+   },
+   "kogge_stone": {
+    "cells": 49,
+    "unit_delay": 4
+   }
+  }
+ }
+}

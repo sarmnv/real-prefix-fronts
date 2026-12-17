@@ -14,7 +14,8 @@ floating-point approximations.
 [Zonal Decomposition and Polynomial-Time Algorithms for Size–Delay Fronts of
 Prefix Networks with Real Arrival Times](https://arxiv.org/abs/2612.23095) is
 available on arXiv ([PDF](https://arxiv.org/pdf/2612.23095)). The paper has
-been submitted to *IEEE Transactions on Computers (TC)*.
+been submitted to *IEEE Transactions on Computers (TC)*. Citation metadata is
+available in [BibTeX](CITATION.bib).
 
 ## Installation
 
@@ -42,7 +43,7 @@ accelerated search kernels. Pure-Python search remains available without it.
 ```python
 from prefix_fronts import build_exact_front, parse_profile
 
-profile = parse_profile("0,0,1/2,2")
+profile = parse_profile("0, 0, 1/2, 2")
 front = build_exact_front(profile, with_witnesses=True, timeout_s=60)
 
 print("complete:", front.complete)
@@ -67,14 +68,14 @@ points, any certified lower and upper bounds. A front with open points has
 Classify a custom arrival profile:
 
 ```bash
-prefix-fronts classify --arrivals "0,0,1/2,2"
+prefix-fronts classify --arrivals "0, 0, 1/2, 2"
 ```
 
 Build an exact-delay front with witnesses:
 
 ```bash
 prefix-fronts exact \
-  --arrivals "0,0,1/2,2" \
+  --arrivals "0, 0, 1/2, 2" \
   --output exact.json \
   --witnesses \
   --timeout-s 60
@@ -84,7 +85,7 @@ Build a budget front:
 
 ```bash
 prefix-fronts budget \
-  --arrivals "0,0,1/2,2" \
+  --arrivals "0, 0, 1/2, 2" \
   --output budget.json
 ```
 
@@ -105,11 +106,11 @@ The default is:
 build_budget_front(profile, assume_lin_dp=False)
 ```
 
-The TCAD experiments use the premise explicitly:
+The paper experiments use the premise explicitly:
 
 ```bash
 prefix-fronts budget \
-  --arrivals "0,0,1/2,2" \
+  --arrivals "0, 0, 1/2, 2" \
   --output budget.json \
   --assume-lin-dp
 ```
@@ -182,12 +183,13 @@ Ripple, Brent–Kung, Sklansky, and Kogge–Stone constructors are available.
 `evaluate_rows` independently recomputes validity, size, and exact output
 levels for a network represented by row bitmasks.
 
-## Reproducing the TCAD experiments
+## Reproducing the paper experiments
 
 The article-specific structural and post-route experiments are isolated under
-`experiments/tcad/`. They are not needed for normal package use and are not run
-by the unit-test suite. See `experiments/tcad/README.md` for profiles, seeds,
-software versions, resource limits, commands, and external artifacts.
+`experiments/paper/`. They are not needed for normal package use and are not run
+by the unit-test suite. See `experiments/paper/README.md` for the reproduction
+commands and `experiments/paper/results/README.md` for the published raw results,
+per-profile analysis, logs, figures, front database, and netlist archive.
 
 ## License
 

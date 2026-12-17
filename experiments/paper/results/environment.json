@@ -1,0 +1,41 @@
+{
+  "paper": {
+    "arxiv": "2612.23095",
+    "submission_status": "Submitted to IEEE Transactions on Computers (TC)"
+  },
+  "structural": {
+    "python": "3.12.3",
+    "highspy": "1.16.0",
+    "processor": "Intel Core i5-10600KF, 4.10 GHz, 6 cores / 12 hardware threads",
+    "ram_gb": 32,
+    "execution": "sequential and single-threaded",
+    "point_soft_limit_s": 60,
+    "exact_real_hard_limit_s": 420,
+    "lin_state_budget_calls": 3000000
+  },
+  "postroute": {
+    "mapping": "ABC strash; dch; map; static mapper without arrival profile",
+    "physical_flow": "OpenROAD full flow with timing repair, placement, and routing",
+    "pdks": [
+      "Nangate45",
+      "ASAP7"
+    ],
+    "clock_period_ns": 10.0,
+    "arrival_tick_ns": 0.1,
+    "utilization": 0.3,
+    "input_driving_cell": null,
+    "output_load": null,
+    "yosys": {
+      "version": "0.66+ (git sha1 23aadd92a)",
+      "provenance": "Recorded in equivalence-log tails"
+    },
+    "openroad": {
+      "version": "26Q2-2270-g4c26918f5a",
+      "provenance": "Installed binary queried during artifact packaging; not independently established for every historical run"
+    }
+  },
+  "archives": {
+    "fronts_db.tar.gz": "FrontStore database snapshot with witnesses and certification metadata",
+    "netlists.tar.gz": "Mapped Verilog netlists and manifests"
+  }
+}

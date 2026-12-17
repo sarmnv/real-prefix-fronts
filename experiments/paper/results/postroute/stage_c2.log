@@ -1,0 +1,6 @@
+network brent_kung n=32: cells=57 digest=0729e51093f9
+[nangate45] map ok: delay_ps=1653.3 area_um2=262.8 (0s)
+[nangate45] P&R ok: area=292.07 cp_delay=1677.498362440133 slack=8.322502034206195 wl=4125.100000000001 buf=0 inv=48 (6s)
+[asap7] map ok: delay_ps=1611.0862 area_um2=19.39 (1s)
+[asap7] P&R ok: area=23.52 cp_delay=1625.161449858581 slack=8374.838633853216 wl=1083.7100000000005 buf=0 inv=27 (12s)
+stage C smoke done
